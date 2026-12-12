@@ -204,10 +204,10 @@ _DEV_ITEM = re.compile(
 )
 
 
-def devoto(tienda: str, categorias: Iterable[str]) -> list[Producto]:
+def devoto(tienda: str, categorias: Iterable[str], host: str = "www.devoto.com.uy") -> list[Producto]:
     vistos: dict[str, Producto] = {}
     for cat in categorias:
-        r = _get(f"https://www.devoto.com.uy/products/category/{cat}")
+        r = _get(f"https://{host}/products/category/{cat}")
         if r.status_code != 200:
             nota(f"  [{tienda}] {cat}: HTTP {r.status_code}")
             continue
@@ -220,7 +220,7 @@ def devoto(tienda: str, categorias: Iterable[str]) -> list[Producto]:
                 nombre=html.unescape(nombre),
                 precio=numero(monto),
                 moneda=moneda(sim),
-                url=f"https://www.devoto.com.uy/{ruta}",
+                url=f"https://{host}/{ruta}",
             )
             vistos.setdefault(p.clave, p)
             n += 1
@@ -528,6 +528,15 @@ TIENDAS: dict[str, Callable[[], list[Producto]]] = {
         "https://www.eldorado.com.uy",
         # Solo muebles (6/51), electrodomésticos (4/33), bazar (6/44) y herramientas (5/40 y 5/41).
         ["6/51", "4/33", "6/44", "5/40", "5/41"],
+    ),
+    "Le Blanc": lambda: magento("Le Blanc", "https://www.leblanc.com.uy"),
+    "Devoto Hogar": lambda: devoto(
+        "Devoto Hogar", ["muebles/30", "hogar/31", "decoracion/32", "textil-hogar/33"]  # solo ~12 por categoría
+    ),
+    "Geant": lambda: devoto(
+        "Geant",
+        ["muebles/30", "hogar/31", "decoracion/32", "textil-hogar/33", "ferreteria-y-automovil/40", "electrodomesticos/22"],
+        host="www.geant.com.uy",  # solo ~12 por categoría
     ),
     "NYR": lambda: fenicio("NYR", "https://www.nyr.com.uy", ["catalogo"]),
     "Loi": lambda: loi("Loi"),
