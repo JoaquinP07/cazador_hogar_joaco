@@ -502,6 +502,15 @@ def retaila(tienda: str, base: str, por_pagina: int = 100, max_paginas: int = 30
 
 
 # ---------------------------------------------------------------- Configuración
+def vtex_categorias(tienda: str, base: str, ids: Iterable[int]) -> list[Producto]:
+    """Una tienda VTEX leída categoría por categoría (cada búsqueda tiene un tope de 2.500)."""
+    vistos: dict[str, Producto] = {}
+    for c in ids:
+        for p in vtex(tienda, base, fq=f"C:/{c}/"):
+            vistos[p.clave] = p
+    return list(vistos.values())
+
+
 TIENDAS: dict[str, Callable[[], list[Producto]]] = {
     # Hogar, muebles, decoración, ferretería y jardín. Las categorías "catalogo" leen toda la tienda.
     "Soho Deco": lambda: fenicio("Soho Deco", "https://sohodeco.com.uy", ["catalogo"]),
@@ -514,6 +523,13 @@ TIENDAS: dict[str, Callable[[], list[Producto]]] = {
     "MundoShop": lambda: shopify("MundoShop", "https://mundoshop.com.uy"),
     "Arredo": lambda: vtex("Arredo", "https://www.arredo.com.uy"),
     "El Emporio del Hogar": lambda: magento("El Emporio del Hogar", "https://www.elemporiodelhogar.com.uy"),
+    "El Dorado Supermercados": lambda: vtex_categorias(
+        "El Dorado Supermercados",
+        "https://www.eldorado.com.uy",
+        # Todo menos "Electro, audio y TV" (4), que ya cubre el cazador de electrónica.
+        [1, 2, 3, 5, 6, 8, 9, 13, 20, 461, 467],
+    ),
+    "Loi": lambda: loi("Loi"),
     "Sodimac": lambda: sodimac(
         "Sodimac",
         [
