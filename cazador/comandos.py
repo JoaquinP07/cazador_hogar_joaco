@@ -366,8 +366,8 @@ def atender(ruta_historial: pathlib.Path, espera: int = 0, cache: dict | None = 
     """Lee los mensajes nuevos y contesta los comandos. Devuelve cuántos atendió."""
     token = (os.environ.get("TELEGRAM_TOKEN") or "").strip()
     chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
-    if not token or not chat:
-        return 0
+    if not token:
+        return 0  # sin chat configurado todavía igual se atiende /id, para averiguar el número del grupo
     cache = cache if cache is not None else {}
     c = cargar_control()
     try:
