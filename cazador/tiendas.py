@@ -506,7 +506,6 @@ TIENDAS: dict[str, Callable[[], list[Producto]]] = {
     # Hogar, muebles, decoración, ferretería y jardín. Las categorías "catalogo" leen toda la tienda.
     "Soho Deco": lambda: fenicio("Soho Deco", "https://sohodeco.com.uy", ["catalogo"]),
     "JYSK": lambda: fenicio("JYSK", "https://www.jysk.uy", ["catalogo"]),
-    "Rústico Hogar": lambda: fenicio("Rústico Hogar", "https://rusticohogar.com.uy", ["catalogo"]),
     "Ferretería Arocena": lambda: fenicio("Ferretería Arocena", "https://ferreteriaarocena.com.uy", ["catalogo"]),
     "El Clon": lambda: fenicio("El Clon", "https://www.elclon.com.uy", ["catalogo"]),
     "Divino": lambda: fenicio("Divino", "https://www.divino.com.uy", ["catalogo"]),
