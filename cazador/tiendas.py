@@ -538,6 +538,11 @@ TIENDAS: dict[str, Callable[[], list[Producto]]] = {
         ["muebles/30", "hogar/31", "decoracion/32", "textil-hogar/33", "ferreteria-y-automovil/40", "electrodomesticos/22"],
         host="www.geant.com.uy",  # solo ~12 por categoría
     ),
+    "Uruimporta": lambda: woocommerce(
+        "Uruimporta",
+        "https://www.uruimporta.com.uy",
+        categorias=["electrodomestico", "hogar", "electricidad-iluminacion", "limpieza", "herramientas", "ferreteria", "griferia"],
+    ),
     "NYR": lambda: fenicio("NYR", "https://www.nyr.com.uy", ["catalogo"]),
     "Loi": lambda: loi("Loi"),
     "Sodimac": lambda: sodimac(
