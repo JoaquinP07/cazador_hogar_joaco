@@ -529,6 +529,7 @@ TIENDAS: dict[str, Callable[[], list[Producto]]] = {
         # Todo menos "Electro, audio y TV" (4), que ya cubre el cazador de electrónica.
         [1, 2, 3, 5, 6, 8, 9, 13, 20, 461, 467],
     ),
+    "NYR": lambda: fenicio("NYR", "https://www.nyr.com.uy", ["catalogo"]),
     "Loi": lambda: loi("Loi"),
     "Sodimac": lambda: sodimac(
         "Sodimac",
