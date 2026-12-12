@@ -502,7 +502,7 @@ def retaila(tienda: str, base: str, por_pagina: int = 100, max_paginas: int = 30
 
 
 # ---------------------------------------------------------------- Configuración
-def vtex_categorias(tienda: str, base: str, ids: Iterable[int]) -> list[Producto]:
+def vtex_categorias(tienda: str, base: str, ids: Iterable[str]) -> list[Producto]:
     """Una tienda VTEX leída categoría por categoría (cada búsqueda tiene un tope de 2.500)."""
     vistos: dict[str, Producto] = {}
     for c in ids:
@@ -526,8 +526,8 @@ TIENDAS: dict[str, Callable[[], list[Producto]]] = {
     "El Dorado Supermercados": lambda: vtex_categorias(
         "El Dorado Supermercados",
         "https://www.eldorado.com.uy",
-        # Todo menos "Electro, audio y TV" (4), que ya cubre el cazador de electrónica.
-        [1, 2, 3, 5, 6, 8, 9, 13, 20, 461, 467],
+        # Solo muebles (6/51), electrodomésticos (4/33), bazar (6/44) y herramientas (5/40 y 5/41).
+        ["6/51", "4/33", "6/44", "5/40", "5/41"],
     ),
     "NYR": lambda: fenicio("NYR", "https://www.nyr.com.uy", ["catalogo"]),
     "Loi": lambda: loi("Loi"),
